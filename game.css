@@ -1,0 +1,38 @@
+/* 《查无此帖》主程序样式 */
+.cw-cine{position:fixed;inset:0;background:#000;z-index:2147482000;opacity:0;transition:opacity .9s;display:flex;align-items:center;justify-content:center}
+.cw-cine.show{opacity:1}.cw-cine.out{opacity:0}
+.cw-cf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .9s;padding:20px}
+.cw-cf.show{opacity:1}
+.cw-cf-img{width:min(640px,86vw);max-height:56vh;overflow:hidden;filter:saturate(.8) brightness(.9);box-shadow:0 0 60px #000}
+.cw-cf-img svg,.cw-cf-img img{width:100%;height:auto;display:block}
+.cw-black{width:100%;aspect-ratio:4/1;background:#000}
+.cw-cf-t{width:min(640px,86vw);min-height:110px;color:#d8d8d2;font:17px/1.9 "Noto Serif SC",SimSun,serif;text-align:center}
+.cw-cf-t p{margin:0;opacity:0;transition:opacity 1.2s}.cw-cf-t p.show{opacity:1}
+.cw-cmd .wk-body,.cw-cmd-p{background:#000;color:#c8c8c8}
+.cw-cmd-p{margin:0;padding:6px 8px;height:100%;overflow:auto;font:13px/1.5 "Lucida Console",Consolas,"SimSun",monospace;white-space:pre-wrap;box-sizing:border-box}
+.cw-cam-v{position:relative;background:#000}
+.cw-cam-v svg,.cw-cam-v img{width:100%;height:auto;display:block}
+.cw-cam-t{position:absolute;right:12px;top:10px;color:#b8ffb8;font:14px/1 Consolas,monospace;text-shadow:0 0 4px #0f0}
+.cw-cam-b{position:absolute;right:12px;bottom:12px;background:#a00;color:#fff;font:bold 13px/1 SimHei,sans-serif;padding:5px 8px;animation:cwblink 1.2s steps(2) infinite}
+@keyframes cwblink{50%{opacity:.35}}
+.cw-cam-n{padding:6px 10px;font-size:12px;color:#555;background:#ece9d8}
+.cw-audio .wk-body{background:#1b1e22;color:#cfd3d6;display:flex;flex-direction:column}
+.cw-au-wave{height:70px;display:flex;align-items:center;gap:2px;padding:8px 12px;background:#0c0e10}
+.cw-au-wave i{flex:1;background:#3d9a5a;opacity:.55}
+.cw-audio .on .cw-au-wave i,.cw-audio .wk-body.on .cw-au-wave i{animation:cwwave .5s ease-in-out infinite alternate}
+.cw-au-wave i:nth-child(3n){animation-delay:.15s}.cw-au-wave i:nth-child(5n){animation-delay:.3s}
+@keyframes cwwave{to{transform:scaleY(.3);opacity:1}}
+.cw-au-meta{font-size:12px;padding:6px 12px;color:#8a9096}
+.cw-au-tx{flex:1;overflow:auto;padding:4px 14px;font:14px/1.8 "Noto Serif SC",SimSun,serif;min-height:120px}
+.cw-au-tx p{margin:2px 0}
+.cw-au-b{padding:8px 12px;text-align:right}
+.oa-h{font-size:15px;margin:10px 0 8px;color:#1c3f77;border-left:4px solid #2c64b4;padding-left:8px}
+.cw-photo{width:100%;height:auto;display:block}
+
+.wk-xl-grid thead th{z-index:3}
+.wk-xl-grid td{max-width:150px}
+.oa-top .oa-user a{margin-left:6px}
+
+.cw-ph{display:inline-block;margin:6px;vertical-align:top;max-width:300px}
+.cw-ph img{width:100%;height:auto;display:block;border:1px solid #999;padding:3px;background:#fff;box-sizing:border-box}
+.cw-ph i{display:block;font-style:normal;font-size:12px;color:#666;text-align:center;margin-top:3px}

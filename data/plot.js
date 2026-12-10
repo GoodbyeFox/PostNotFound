@@ -1,0 +1,46 @@
+/* 《查无此帖》剧情蓝图（内部用，含全部答案）。格式见 framework/README.md “剧情蓝图与自检”。 */
+(function () {
+'use strict';
+const cw = S => (S.vars.cw || {ord: {}});
+const res = id => S => { const s = cw(S).ord[id]; return !!s && s !== 'open'; };
+const R = (id, v) => window.CW && CW.replay(id, v);
+WK.defPlot({nodes: [
+  {id: 'brief', kind: 'start', group: '一 夜班', title: '读《夜班交接须知》', where: '桌面', done: 'file:C:\\Documents and Settings\\yeban03\\桌面\\夜班交接须知.txt', pub: '今晚只有我一个人。', hint: ['桌面上有梅姐留的交接须知。', '双击桌面的《夜班交接须知》。', '里面写着 OA 的地址和夜班账号。']},
+  {id: 'oa', kind: 'lock', group: '一 夜班', title: '登录清源 OA', needs: 'brief', answer: 'yeban03 / qy2009', clues: ['file:C:\\Documents and Settings\\yeban03\\桌面\\夜班交接须知.txt'], done: 'flag:oaIn', pub: '工单系统登上了。', hint: ['工单都在 OA 里。', '桌面“清源OA”，账号在交接须知里。', 'yeban03 / qy2009。']},
+  {id: 'w1', kind: 'gate', group: '二 工单', title: 'W1 好再来：好评', needs: 'oa', done: res('W1'), apply: () => { CW.ord('W1') === 'open' && (WK.S.vars.cw.ord.W1 = 'refused'); }, pub: '第一张单子处理了。', hint: ['OA → 工单，打开 W1。', '每张单子可以执行，也可以拒单。后果不一样。', '自己决定。']},
+  {id: 'w2', kind: 'gate', group: '二 工单', title: 'W2 金座：沉帖', needs: 'w1', done: res('W2'), apply: () => { WK.S.vars.cw.ord.W2 = 'refused'; }, pub: '金座的单子处理了。', hint: ['等梅姐派下一张单。', 'OA → 工单 → W2。', '执行或拒单。']},
+  {id: 'w3', kind: 'gate', group: '二 工单', title: 'W3 启明：删“亮亮妈妈”', needs: 'w2', done: res('W3'), apply: () => { WK.S.vars.cw.ord.W3 = 'refused'; }, pub: '那个母亲的帖子，我做了决定。', hint: ['W3 是加急单。先点开那个帖子看看。', '读完再决定。读过周恺的笔记后，还会多一种办法。', '执行、拒单，或者想办法“只标记完成”。']},
+  {id: 'he', group: '二 工单', title: '读何桂芬的帖子', needs: 'w2', optional: true, done: 'url:bbs.lanzhou-online.cn/thread-5713.html', pub: '陈亮，十五岁，死在启明。就是小舟在的那个启明。', hint: ["W3 工单里附着要删的那个帖子。", "点开工单里的帖子链接，或从百姓茶馆进去找“亮亮妈妈”的帖子。", "从头读到尾，包括回帖。"]},
+  {id: 'zip', kind: 'lock', group: '三 上一个人', title: '解开周恺的压缩包', needs: 'oa', where: 'D:\\资料备份\\2008年终总结素材.zip', answer: '582246', clues: ['file:D:\\通讯录.xls', '消息管理器：周恺和大刘的聊天“压缩包密码还是老样子，我妈手机后六位”', '通讯录里周恺的紧急联系人：母 王素琴 13957582246'], done: 'flag:zipOpen', pub: '周恺留下的不是年终总结。', hint: ['梅姐让你清 D 盘。清之前不妨看看。', 'D:\\资料备份 里有个带密码的压缩包。周恺跟大刘在嘟嘟里提过密码是什么（嘟嘟 → 消息管理器）。', '他妈手机后六位。D:\\通讯录.xls 里周恺的紧急联系人：582246。']},
+  {id: 'notes', group: '三 上一个人', title: '读周恺的调查笔记', needs: 'zip', done: 'flag:knowFake', pub: '他写了怎么让他们看不见，也写了他为什么睡不着。', hint: ['压缩包里的《调查笔记》。', '从头读到尾。', '读完以后，工单会多一个“只标记完成”。']},
+  {id: 'mon', kind: 'gate', group: '三 上一个人', title: '关掉守护（三步）', needs: 'notes', where: 'msconfig 取消启动项 → 任务管理器结束 qyguard.exe → 运行 心跳.bat', done: 'flag:monOff', pub: '她看到的是一张不会动的桌面了。', hint: ['托盘里那只眼睛一直开着。压缩包里有《守护怎么关》。', '三步缺一不可：开始 → 运行 → msconfig 取消“QYGuard”；任务管理器（Ctrl+Alt+Del 或运行 taskmgr）结束 qyguard.exe；双击压缩包里的 心跳.bat。', '顺序：先 msconfig，再结束进程，最后 心跳.bat。']},
+  {id: 'boss', kind: 'lock', group: '四 一家人', title: '用梅姐的工号进主管区', needs: 'mon', answer: 'meihy / 20081018', clues: ['node:notes', 'url:www.qiming-edu.cn/grad', '梅姐自己说“我女儿是第七期的”；官网毕业典礼页第七期 2008-10-18'], done: 'flag:bossIn', pub: '主管区进去了。', hint: ['OA 左下角有“主管登录”，密码提示是“重生”。守护没关就别试。', '周恺说她的密码是女儿的“重生日”。她女儿是第几期，她自己说过；日期在启明官网的毕业典礼页。', '工号 meihy，密码 20081018。']},
+  {id: 'v1', group: '四 一家人', title: 'V1 服务合同', needs: 'boss', where: '主管区 → 客户档案 → QM', done: 'ev:V1', pub: '删帖是签了合同的。', hint: ['主管区 → 客户档案 → QM。', '里面有服务合同。', '打开合同，点工具栏“加入证据夹”。']},
+  {id: 'v2', group: '四 一家人', title: 'V2 勤工协议与法人', needs: 'boss', optional: true, done: 'ev:V2', pub: '清源的法人，是郝启明的妻子。', hint: ["主管区里除了客户档案，还有和你自己有关的东西。", "主管区 → 勤工抵学费协议。", "打开协议看到底，点工具栏“加入证据夹”。"]},
+  {id: 'v9', group: '四 一家人', title: 'V9 主管手册：第三夜测试', needs: 'boss', optional: true, done: 'ev:V9', pub: '新人的第三夜，要过一关。', hint: ["主管区里有一份给主管看的手册。", "主管区 → 主管手册。", "翻到讲新员工的那一节，加入证据夹。"]},
+  {id: 'jxt', kind: 'lock', group: '五 小舟', title: '登录家校通', needs: 'brief', optional: true, answer: '13805876612 / 930227', clues: ['file:E:\\入学合同.doc', 'file:E:\\户口本.txt', '妈在嘟嘟里说“密码是小舟生日”'], done: 'flag:jxtIn', pub: '方舟，QM1207，7 号床。', hint: ["妈一直用一个网站看小舟的“表现”。", "家校通的地址在 U 盘的入学合同里，账号是家长手机号。", "密码，妈在嘟嘟里说过是小舟的生日。U 盘里的户口本上有。"]},
+  {id: 'v10', group: '五 小舟', title: 'V10 第三封信的藏头', needs: 'jxt', optional: true, answer: '哥救我我在七床', done: 'ev:V10', pub: '第三封信，每一行的第一个字。', hint: ["小舟写回来的信不止一封，有一封不太一样。", "家校通 → 感恩家书 → 第三封，是手写的。", "别横着读。看每一行的第一个字，然后加入证据夹。"]},
+  {id: 'gl', kind: 'lock', group: '六 名册', title: '登录启明管理系统', needs: 'boss', answer: 'qyservice / Qm@2009', clues: ['主管区 → 客户档案 → QM：代维账号'], done: 'flag:glIn', pub: '启明的后台，是清源在维护。', hint: ['QM 的客户档案里有一个“代维账号”。', '地址 gl.qiming-edu.cn。', 'qyservice / Qm@2009。']},
+  {id: 'v3', group: '六 名册', title: 'V3 成人特训班名册', needs: 'gl', where: 'gl → 学员名册 → 成人特训班', done: 'ev:V3', pub: '周恺没有离职。', hint: ['看看学员名册，每一个班。', '有一个“成人特训班”。', '打开它，加入证据夹。']},
+  {id: 'v5', group: '六 名册', title: 'V5 家属沟通口径', needs: 'gl', optional: true, done: 'ev:V5', pub: '“统一口径”。', hint: ['管理系统里有一份关于 5 月 7 日的文件。', '《5·7 事件家属沟通口径》。', '打开它，加入证据夹。']},
+  {id: 'w4', kind: 'gate', group: '二 工单', title: 'W4 启明：查“不睡觉的鱼”', needs: 'w3', answer: '极速网吧（学院路店）', clues: ['OA → 工具箱 → IP 查询，ID 填“不睡觉的鱼”'], done: res('W4'), apply: () => { WK.S.vars.cw.ord.W4 = 'refused'; }, pub: '她在哪，我知道了。我填了什么，是另一回事。', hint: ['工具箱里有 IP 查询。', '查到地点以后，填真的、填假的、还是拒单，后果都不一样。', '不管填什么，你都可以先去她的帖子底下给她发站内信。']},
+  {id: 'ning', kind: 'gate', group: '七 鱼', title: '如实警告阿宁', needs: 'w3', where: '澜州吧她的帖子底部 → 站内信 → 嘟嘟', done: 'flag:ningSafe', pub: '她出来了。', hint: ['先用 OA 工具箱的 IP 查询弄清楚他们能查到她什么，再去她的帖子最底下发站内信。', '她不信大人。装成别人套她的话，只会把她吓跑。', '说实话：你是清源的夜班，他们让你查她在哪。']},
+  {id: 'w5', kind: 'gate', group: '二 工单', title: 'W5 启明：抹黑秦川', needs: 'w4', done: res('W5'), apply: () => { WK.S.vars.cw.ord.W5 = 'refused'; }, pub: '那个记者的事，我做了决定。', hint: ['想清楚：以后你可能需要这个记者。', '真执行了，他就没用了。', '拒单，或者守护关了以后“只标记完成”。']},
+  {id: 'w6', kind: 'gate', group: '二 工单', title: 'W6 贝因乐：删 12 帖', needs: 'w5', done: res('W6'), apply: () => { WK.S.vars.cw.ord.W6 = 'refused'; }, pub: '八百块的单子，我做了决定。', hint: ["等梅姐派下一张单。", "OA → 工单 → W6。先看看要删的是些什么帖子。", "执行、拒单，或者守护关掉以后“只标记完成”。"]},
+  {id: 'w7', kind: 'gate', group: '二 工单', title: 'W7 启明：感恩墙', needs: 'w6', done: res('W7'), apply: () => { WK.S.vars.cw.ord.W7 = 'refused'; }, pub: '感恩墙的单子，我做了决定。', hint: ["等梅姐派下一张单。", "OA → 工单 → W7，它要用启明管理系统里的一个工具。", "执行、拒单，或者守护关掉以后“只标记完成”。"]},
+  {id: 'v6', group: '六 名册', title: 'V6 感恩信模板', needs: 'gl', optional: true, done: 'ev:V6', pub: '小舟的第四封信，是机器写的。', hint: ["W7 让你用的那个生成工具，值得多看一眼。", "启明管理系统 → 感恩墙生成工具，看它的模板。", "把模板和家校通里小舟的第四封信对一对，加入证据夹。"]},
+  {id: 'qin', group: '八 递出去', title: '找到秦川', needs: 'oa', where: '秦川博客“关于我”', done: 'flag:qinAdded', pub: '有一个记者，跟了这件事一个月。', hint: ['周恺的笔记和浏览记录里都有一个记者的博客。', '搜搜看搜“秦川”。', '打开博客的“关于我”，他留了嘟嘟号。']},
+  {id: 'zero', kind: 'event', group: '八 递出去', title: '“0”来了', any: ['w3', 'zip'], optional: true, done: 'flag:zeroOn', pub: '一个自称周恺的人。', hint: ["这一步不用你做什么，会有人来找你。", "处理完 W3，或者解开周恺的压缩包以后，过几分钟嘟嘟会有陌生人加你。", "他说什么都先别急着信。对一对你已经知道的事。"]},
+  {id: 'v4a', group: '九 那一晚', title: '路 A：W8 清理链接里的记录', needs: 'w7', optional: true, where: '疑心 ≤1 时梅姐派 W8', done: 'flag:sawArchive', pub: '她让我删的那张表。', hint: ["这条路要梅姐足够信任你。", "前面的单子别让她起疑（疑心不超过 1），W7 之后她会派 W8。", "W8 里有一个链接，让你去清理。删之前先点开看。"]},
+  {id: 'code', kind: 'lock', group: '九 那一晚', title: '路 B：阿宁给的提取码', needs: ['ning', 'v3'], optional: true, answer: 'yu0516', clues: ['告诉阿宁周恺被送进去了，她会说出提取码', 'chat:ning'], done: 'flag:panOpen', pub: '周恺藏起来的东西，拿到了。', hint: ["阿宁手里有周恺留下的东西，但她不会随便给人。", "先让她脱险并信任你，再去启明管理系统看过成人特训班名册。", "在嘟嘟里告诉她周恺的下落，她会给你网盘地址和提取码。"]},
+  {id: 'v4', group: '九 那一晚', title: 'V4 5月7日醒脑室记录', any: ['v4a', 'code'], done: 'ev:V4', pub: '三次。最后一次，二十一分钟。', hint: ['那一晚的原始记录，启明的系统里已经被清掉了。还有两个地方有。', '一条路：梅姐足够信任你，会亲手把它交给你去删。另一条路：周恺藏了一份，提取码在那个女孩手里——她得还平安，还得知道周恺没有骗她。', '看到那张表以后，先加入证据夹。']},
+  {id: 'v8', group: '九 那一晚', title: 'V8 那一夜的录音', needs: 'code', optional: true, done: 'ev:V8', pub: '四十一分钟。', hint: ["网盘里不止一个文件。", "用提取码打开纳米云盘的分享，里面有一段录音。", "播放它，然后加入证据夹。"]},
+  {id: 'handover', kind: 'gate', group: '十 天亮前', title: '交班', needs: 'w7', optional: true, where: 'OA → 交班', done: S => !!(S.ends.model || S.ends.offduty), pub: '六点整。', hint: ["天亮前要交班。", "OA → 交班。", "交班就是结束这一夜。想把东西递出去的话，要在交班之前。"]},
+  {id: 'model', kind: 'ending', title: '结局：优秀员工', needs: 'w7', note: 'W3、W4（真地点）、W5 全部亲手执行后交班', play: () => R('model'), hint: ["做一个梅姐眼里的好员工。", "W3、W5 亲手执行，W4 填她真正在的地方。", "然后 OA → 交班。"]},
+  {id: 'offduty', kind: 'ending', title: '结局：下班', needs: 'w7', note: '交班，没外泄，疑心 <3', play: () => R('offduty'), hint: ["什么都不外传，平平安安下班。", "别把证据发给任何人，也别让梅姐太起疑。", "OA → 交班。"]},
+  {id: 'enroll', kind: 'ending', title: '结局：入学通知', any: ['zero', 'w7'], note: '把证据发给“0”；或疑心 ≥3 时交班', play: [{t: '交给了“0”', fn: () => R('enroll', 'zero')}, {t: '交班以后', fn: () => R('enroll', 'handover')}], hint: ["信错了人，或者被看穿了。", "把证据夹里的东西发给那个自称周恺的“0”。", "或者让梅姐的疑心攒到很高以后再去交班。"]},
+  {id: 'notfound', kind: 'ending', title: '结局：查无此帖', any: ['qin', 'zero'], note: '秦川已被抹黑仍把证据发给他；或拒绝交易后没能发出去', play: [{t: '没有人接', fn: () => R('notfound', 'smear')}, {t: '拔掉电源', fn: () => R('notfound', 'guard')}], hint: ["东西递出去了，却没有人接得住。", "如果你亲手执行过 W5，关掉守护后再把证据发给秦川。", "或者梅姐摊牌时拒绝她，然后没能赶在有人上楼之前把东西发出去。"]},
+  {id: 'deal', kind: 'ending', title: '结局：交易', any: ['qin', 'zero'], note: '守护开着给秦川发文件，或识破“0” → 梅姐摊牌 → 接受', play: () => R('deal'), hint: ["让梅姐知道你手里有东西。", "守护还开着的时候给秦川发文件，或者当面识破“0”。", "她来摊牌的时候，答应她。"]},
+  {id: 'dawn', kind: 'ending', title: '结局：天亮', needs: ['mon', 'v4', 'qin', 'v1', 'v3'], note: '守护已关；V4 + V1/V2/V3/V5 中两件；W5 没有真执行；发给秦川', play: () => R('dawn'), hint: ["要让它真的见报，得同时满足几件事。", "守护必须先关掉；W5 不能真执行；证据夹里要有 5 月 7 日的原始记录，再加另外两件能互相印证的。", "然后在嘟嘟上把证据夹发给秦川。"]}
+]});
+})();

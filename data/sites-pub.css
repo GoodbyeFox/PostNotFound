@@ -1,0 +1,190 @@
+/* 《查无此帖》公共站样式（sites-pub.css）—— 类名前缀 pb-，各站用外层容器隔离 */
+
+/* ========== 通用小件 ========== */
+.pb-av{width:48px;height:48px;border:1px solid #9aa;color:#fff;font:bold 24px/48px SimHei,"Microsoft YaHei",sans-serif;text-align:center;flex:none}
+.pb-stars{color:#f80;letter-spacing:1px;font-size:13px}.pb-stars i{color:#ccc;font-style:normal}
+.pb-ad{border:1px solid #f90;background:repeating-linear-gradient(45deg,#fff8e0 0 8px,#ffefc0 8px 16px);padding:3px 10px;font-size:12px;line-height:1.7;color:#333}
+.pb-ad em{font-style:normal;font-size:10px;color:#fff;background:#999;padding:0 3px;margin-right:6px}
+.pb-ad i{font-style:normal;color:#c00;font-weight:bold}.pb-ad b{color:#c00}
+a.pb-dis{color:#888!important;cursor:default;text-decoration:none!important}
+.pb-gray{color:#888}.pb-red{color:#c00}
+.pb-top{background:#f60;color:#fff;font-size:10px;padding:0 3px}.pb-hot{background:#c00;color:#fff;font-size:10px;padding:0 3px}
+.pb-lock{color:#a00;font-weight:bold}
+.pb-dot{display:inline-block;width:8px;height:10px;background:#f7d774;border:1px solid #c9a227}
+.pb-ic{width:30px;text-align:center}.pb-au{font-size:11px;color:#666;white-space:nowrap}.pb-au em{font-style:normal;color:#999}.pb-n{text-align:center;color:#666;white-space:nowrap;font-size:11px}
+tr.pb-del td{color:#b5b5b5!important;background:#f6f6f6!important;font-style:italic}tr.pb-del a{color:#aaa!important}
+.pb-cnt{font-family:"Courier New",monospace;background:#000;color:#3f3;padding:0 3px;letter-spacing:1px}
+.pb-pg{font-size:11px;color:#666;margin-left:auto}
+.pb-tbl{border-collapse:collapse;font-size:12px;margin:4px 0 8px}.pb-tbl th,.pb-tbl td{border:1px solid #aaa;padding:2px 6px}.pb-tbl th{background:#eee}
+.pb-pic{margin:6px 0;display:inline-block;border:1px solid #999;background:#fff;padding:3px}.pb-pic svg{display:block;max-width:100%;height:auto}.pb-pic span{display:block;font-size:11px;color:#666;text-align:center;padding-top:2px}
+.pb-flag{margin:8px 0;width:230px;background:#b3121b;border:3px double #f2c14e;color:#f8d76a;text-align:center;padding:14px 8px 10px;font-family:KaiTi,STKaiti,serif}
+.pb-flag b{display:block;font-size:20px;letter-spacing:2px}.pb-flag span{display:block;font-size:11px;margin-top:8px;line-height:1.5}
+@keyframes pb-flash{0%{background:#fff7c2}100%{background:transparent}}
+.pb-new{animation:pb-flash 2.4s ease-out 1}
+@keyframes pb-mq{0%{transform:translateX(60%)}100%{transform:translateX(-100%)}}
+.pb-mq{display:inline-block;white-space:nowrap;animation:pb-mq 38s linear infinite}
+
+/* ========== 百姓茶馆（论坛蓝） ========== */
+.pb-bbs{font:12px/1.6 Tahoma,Verdana,SimSun,"Noto Sans SC",sans-serif;color:#000;background:#fff;min-height:100%;padding:6px 10px 0}
+.pb-bbs a{color:#036;text-decoration:none;cursor:pointer}.pb-bbs a:hover{color:#c00;text-decoration:underline}
+.pb-bbs-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 4px;border-bottom:1px solid #9db3c5}
+.pb-bbs-logo{font:bold 28px/1 "Microsoft YaHei",SimHei,sans-serif;color:#2b5ea5;letter-spacing:2px;text-shadow:2px 2px 0 #cfdcec}
+.pb-bbs-logo small{display:block;font:11px Tahoma,SimSun;color:#888;letter-spacing:0;text-shadow:none;margin-top:4px}
+.pb-bbs-menu{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:linear-gradient(#e8f0f7,#cddcea);border:1px solid #9db3c5;border-top:0;padding:3px 8px}
+.pb-bbs-sf{display:flex;gap:3px;margin:0}.pb-bbs-sf input{border:1px solid #7f9db9;height:18px;font-size:12px}.pb-bbs-sf button{font-size:12px;height:22px;border:1px solid #7f9db9;background:linear-gradient(#fff,#dfe8f2);cursor:pointer}
+.pb-bbs-crumb{padding:6px 2px;color:#666}.pb-bbs-crumb a{font-weight:bold}
+.pb-bbs-ann{border:1px solid #9db3c5;background:#f7fbff;padding:3px 8px;color:#c00;margin-bottom:6px;overflow:hidden;white-space:nowrap}
+.pb-bbs-two{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}.pb-bbs-two>div{flex:1;min-width:260px;border:1px solid #9db3c5}
+.pb-bbs-two h4{margin:0;background:linear-gradient(#5b86b8,#3f6a9d);color:#fff;padding:4px 8px;font-size:12px}.pb-bbs-two ul{margin:4px 0;padding-left:22px}.pb-bbs-two em{font-style:normal;color:#999;font-size:11px}
+.pb-bbs-list{width:100%;border-collapse:collapse;border:1px solid #9db3c5;margin:4px 0 8px}
+.pb-bbs-list th{background:linear-gradient(#5b86b8,#3f6a9d);color:#fff;text-align:left;padding:5px 6px}
+.pb-bbs-list td{border-bottom:1px solid #e1e9f2;padding:5px 6px;background:#fff}.pb-bbs-list tr:nth-child(odd) td{background:#f6f9fc}
+.pb-fico{display:inline-block;width:18px;height:14px;border:1px solid #9db3c5;background:#dde6ef}.pb-fico.on{background:#ffd76a;border-color:#c9a227}
+.pb-bbs-fhead{border:1px solid #9db3c5;background:#eef4fa;padding:8px;margin-bottom:6px}.pb-bbs-fhead b{font-size:14px;color:#2b5ea5}
+.pb-bbs-tbar{display:flex;align-items:center;gap:8px;padding:4px 0;color:#666;flex-wrap:wrap}
+.pb-bbs-btn{background:linear-gradient(#fff,#dfe8f2);border:1px solid #7f9db9;padding:2px 10px;font-weight:bold;color:#2b5ea5}
+.pb-bbs-th{background:linear-gradient(#5b86b8,#3f6a9d);color:#fff;font-weight:bold;padding:6px 8px;font-size:13px;border:1px solid #3f6a9d}
+.pb-bbs-post{width:100%;border-collapse:collapse;border:1px solid #9db3c5;border-top:0;table-layout:fixed}.pb-bbs-post td{vertical-align:top}
+.pb-bbs-u{width:138px;background:#eef4fa;border-right:1px solid #c5d4e3;padding:8px;word-break:break-all}
+.pb-bbs-u b{display:block;font-size:13px;margin:4px 0}.pb-bbs-u i{display:block;font-style:normal;color:#666;font-size:11px}
+.pb-bbs-c{padding:8px 12px;background:#fff}
+.pb-bbs-d{color:#888;font-size:11px;border-bottom:1px dashed #d5dfe9;padding-bottom:4px;margin-bottom:6px}.pb-bbs-d span{color:#c00;font-weight:bold;margin-right:8px}.pb-bbs-d em{float:right;font-style:normal;color:#aaa}
+.pb-bbs-m{font-size:13px;line-height:1.85;min-height:44px}.pb-bbs-m p{margin:0 0 7px}
+.pb-bbs-sig{border-top:1px dashed #ccc;margin-top:10px;padding-top:4px;font-size:11px;color:#888;max-width:70%}
+.pb-bbs-ban{border:1px dashed #f99;background:#fff3f3;color:#c00;padding:6px 10px;display:inline-block}
+.pb-bbs-quick{border:1px solid #9db3c5;margin:8px 0;background:#eef4fa;padding:8px}.pb-bbs-quick div{color:#888;padding:10px;background:#fff;border:1px solid #c5d4e3;margin-top:4px}
+.pb-bbs-online{border:1px solid #9db3c5;background:#f7fbff;padding:6px 8px;margin:6px 0;line-height:2}.pb-bbs-online span{display:inline-block;margin-right:12px}
+.pb-bbs-msg{border:1px solid #9db3c5;background:#f7fbff;margin:30px auto;max-width:480px;text-align:center}
+.pb-bbs-msg h3{margin:0;background:linear-gradient(#5b86b8,#3f6a9d);color:#fff;font-size:12px;padding:5px;text-align:left}.pb-bbs-msg p{padding:10px 20px;margin:0;font-size:13px}.pb-bbs-msg b{color:#c00;font-size:15px}
+.pb-bbs-foot{text-align:center;color:#888;font-size:11px;padding:12px 0;border-top:1px solid #9db3c5;margin-top:10px;line-height:1.9}
+
+/* ========== 澜州吧（贴吧） ========== */
+.pb-tb{font:12px/1.6 Arial,SimSun,"Noto Sans SC",sans-serif;background:#fff;min-height:100%;padding:0 12px;color:#000}
+.pb-tb a{color:#261cdc;cursor:pointer}.pb-tb a:hover{color:#c00}
+.pb-tb-top{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 0 4px;flex-wrap:wrap}
+.pb-tb-logo{font:bold 24px "Arial Black",SimHei,sans-serif;color:#2f5fd0;letter-spacing:-1px}.pb-tb-logo b{color:#d8352a;margin-left:4px;font-family:SimHei,sans-serif;letter-spacing:2px}
+.pb-tb-bar{background:#e9f0fb;border-top:2px solid #6b90da;border-bottom:1px solid #c5d5ee;padding:5px 8px;margin-bottom:6px}.pb-tb-bar b{font-size:16px}.pb-tb-bar i{font-style:normal;color:#666;margin-left:10px}.pb-tb-bar span{color:#666}
+.pb-tb .pb-ad{margin-bottom:6px}
+.pb-tb-list{width:100%;border-collapse:collapse}.pb-tb-list th{background:#f0f4fa;border-bottom:1px solid #c5d5ee;text-align:left;padding:4px 6px;font-weight:normal;color:#666}
+.pb-tb-list td{padding:6px;border-bottom:1px dotted #ccd;font-size:14px}.pb-tb-list td.pb-n{color:#090;font-size:12px;width:44px}
+.pb-tb-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #c5d5ee;padding:4px 0;margin-bottom:4px;flex-wrap:wrap}.pb-tb-h h2{font:bold 17px SimHei,"Microsoft YaHei",sans-serif;margin:0}.pb-tb-h span{color:#888}
+.pb-tb-fl{width:100%;border-collapse:collapse;border-bottom:1px solid #e3e8f0;table-layout:fixed}.pb-tb-fl td{vertical-align:top;padding:8px}
+.pb-tb-u{width:92px;text-align:center;background:#f7f9fc;word-break:break-all}.pb-tb-u .pb-av{margin:0 auto 4px}.pb-tb-u b{font-weight:normal;color:#261cdc;font-size:12px}
+.pb-tb-m{font-size:14px;line-height:1.75;min-height:50px}.pb-tb-m p{margin:0 0 3px}
+.pb-tb-d{text-align:right;color:#999;font-size:11px;margin-top:6px}
+.pb-tb-del{color:#aaa;background:#f4f4f4;border:1px dashed #ccc;padding:10px 14px;display:inline-block;margin:6px 0 14px;font-size:13px}
+.pb-tb-reply{border:1px solid #c5d5ee;background:#f7f9fc;color:#888;padding:10px;margin:10px 0}
+.pb-tb-pm{border:1px solid #6b90da;background:#eef3fc;padding:10px;margin:10px 0}.pb-tb-pm b{display:block;margin-bottom:4px}
+.pb-tb-pm textarea{width:96%;max-width:520px;font:13px SimSun,sans-serif;border:1px solid #7f9db9}.pb-tb-pm div{margin-top:4px}.pb-tb-pm span{color:#888;margin-left:8px;font-size:11px}.pb-tb-pm button{cursor:pointer}
+.pb-tb-foot{text-align:center;color:#888;font-size:11px;padding:14px 0;line-height:1.9}
+
+/* ========== 澜州都市报（报纸红头） ========== */
+.pb-np{font:12px/1.7 SimSun,"Noto Serif SC",serif;background:#fff;min-height:100%;color:#222}
+.pb-np a{color:#00c;text-decoration:none;cursor:pointer}.pb-np a:hover{color:#c00;text-decoration:underline}
+.pb-np-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:10px 16px;border-bottom:3px solid #b00;flex-wrap:wrap;background:linear-gradient(#fff,#fff3f0)}
+.pb-np-logo{font:bold 36px/1 STXingkai,"华文行楷",KaiTi,serif;color:#b00;letter-spacing:4px}.pb-np-logo small{display:block;font:10px Arial;color:#999;letter-spacing:1px;margin-top:5px}
+.pb-np-date{color:#555;text-align:right}
+.pb-np-nav{background:#b00;padding:0 10px;display:flex;flex-wrap:wrap}.pb-np-nav a{color:#fff!important;padding:4px 12px;font-weight:bold;font-size:13px}.pb-np-nav a.pb-dis{color:#f3c9c9!important}
+.pb-np-body{display:flex;gap:14px;padding:10px 16px;flex-wrap:wrap}.pb-np-main{flex:1;min-width:300px}.pb-np-side{width:200px}
+.pb-np-hl{font:bold 21px/1.4 SimHei,sans-serif;text-align:center;padding:8px;border-bottom:1px dotted #ccc}.pb-np-hl a{color:#b00!important}
+.pb-np-hd{border-left:4px solid #b00;padding-left:8px;margin:12px 0 4px;font-weight:bold;font-size:14px;color:#b00;background:#f6f6f6}
+.pb-np-ul{margin:0;padding-left:20px;list-style:square}.pb-np-ul li{padding:2px 0;font-size:13px}.pb-np-ul em,.pb-np-rel em{color:#999;font-style:normal;font-size:11px;margin-left:6px}
+.pb-np-box{border:1px solid #ddd;margin-bottom:10px;padding:6px 8px;background:#fafafa}.pb-np-box>b{display:block;border-bottom:1px solid #ddd;color:#b00;margin-bottom:4px}.pb-np-box p{margin:4px 0}
+.pb-np-adv{background:repeating-linear-gradient(-45deg,#fffbe6 0 6px,#fff2b3 6px 12px);text-align:center;border-color:#f90}
+.pb-np-pos{color:#888;margin-bottom:6px}
+.pb-np-main h1{font:bold 22px/1.4 SimHei,"Noto Sans SC",sans-serif;text-align:center;color:#000;margin:10px 0}
+.pb-np-meta{text-align:center;color:#888;border-bottom:1px solid #ddd;padding-bottom:6px;margin-bottom:10px}
+.pb-np-txt p{font-size:14px;line-height:2;text-indent:2em;margin:0 0 10px}.pb-np-txt p b{color:#800}
+.pb-np-tip{color:#888;font-size:12px}
+.pb-np-qmad{float:right;width:170px;margin:0 0 8px 12px;border:2px solid #c00;background:#fffbe0;text-align:center;padding:8px 6px;position:relative}
+.pb-np-qmad b{display:block;color:#c00;font:bold 15px SimHei,sans-serif}.pb-np-qmad i{display:block;font-style:normal;background:#c00;color:#ff0;margin:4px 0}.pb-np-qmad p{text-indent:0!important;font-size:12px!important;line-height:1.6!important;margin:4px 0!important}
+.pb-np-qmad em{position:absolute;right:2px;bottom:0;font-style:normal;font-size:9px;color:#bbb}
+.pb-np-cmt{background:#f6f6f6;padding:6px;margin-top:8px;color:#666;clear:both}
+.pb-np-rel{border-top:2px solid #b00;margin-top:12px;padding-top:6px}.pb-np-rel ul{padding-left:20px;margin:4px 0}
+.pb-np-foot{text-align:center;color:#888;border-top:1px solid #ddd;padding:12px;line-height:1.9}
+
+/* ========== 秦川博客 ========== */
+.pb-blog{font:13px/1.8 Georgia,SimSun,"Noto Serif SC",serif;background:#ecebe6;min-height:100%;color:#333}
+.pb-blog a{color:#5a4a2f;cursor:pointer}.pb-blog a:hover{color:#b00}
+.pb-blog-bar{background:#b00;color:#fff;font-size:12px;padding:3px 14px}.pb-blog-bar a{color:#fff!important}.pb-blog-bar a.pb-dis{color:#f3c9c9!important}
+.pb-blog-head{background:#3b3a36;color:#ddd;padding:22px 26px}.pb-blog-head h1{margin:0;font:bold 26px KaiTi,STKaiti,serif;letter-spacing:3px}.pb-blog-head h1 a{color:#fff!important;text-decoration:none}.pb-blog-head p{margin:6px 0 0;color:#aaa;font-size:12px}
+.pb-blog-body{display:flex;gap:16px;padding:14px 20px;flex-wrap:wrap;align-items:flex-start}.pb-blog-main{flex:1;min-width:300px}.pb-blog-side{width:200px;font-size:12px}
+.pb-blog-post{background:#fff;border:1px solid #d6d3c8;padding:14px 20px;margin-bottom:12px}.pb-blog-post h2{font:bold 18px SimHei,"Microsoft YaHei",sans-serif;margin:0 0 2px;color:#222}.pb-blog-post h2 a{text-decoration:none;color:#222}
+.pb-blog-d{color:#999;font-size:11px;border-bottom:1px dotted #ccc;padding-bottom:4px;margin-bottom:8px}
+.pb-blog-txt p{margin:0 0 9px;font-size:14px}
+.pb-blog-cm{border-top:1px solid #ddd;margin-top:10px;padding-top:6px;font-size:12px}.pb-blog-cm div{padding:3px 0;border-bottom:1px dotted #e5e5e5}.pb-blog-cm i{font-style:normal;color:#5a4a2f}
+.pb-blog-card{background:#fff;border:1px solid #d6d3c8;padding:10px;margin-bottom:10px}.pb-blog-card>b{display:block;border-bottom:1px solid #ddd;margin-bottom:4px}.pb-blog-card ul{margin:0;padding-left:16px}.pb-blog-card p{margin:4px 0}.pb-blog-card em{font-style:normal;color:#aaa;font-size:11px}
+.pb-blog-foot{text-align:center;color:#999;font-size:11px;padding:12px}
+
+/* ========== 澜州美食点评（橙） ========== */
+.pb-dp{font:12px/1.6 Tahoma,SimSun,"Noto Sans SC",sans-serif;background:#fff;min-height:100%;color:#333;padding:0 12px}
+.pb-dp a{color:#c50;cursor:pointer;text-decoration:none}.pb-dp a:hover{text-decoration:underline}
+.pb-dp-top{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 0 6px;flex-wrap:wrap}
+.pb-dp-logo a{font:bold 26px "Microsoft YaHei",SimHei,sans-serif;color:#f60!important;text-shadow:1px 1px 0 #fc9}.pb-dp-logo small{color:#999;margin-left:8px}
+.pb-dp-nav{background:linear-gradient(#ff8a1f,#f26a00);padding:0 6px;margin-bottom:6px}.pb-dp-nav a{display:inline-block;color:#fff!important;padding:5px 12px;font-weight:bold;font-size:13px}.pb-dp-nav a.pb-dis{color:#ffe0c2!important}
+.pb-dp-hd{border-bottom:2px solid #f60;color:#f60;font:bold 14px SimHei,sans-serif;margin:10px 0 4px;padding-bottom:2px}
+.pb-dp-list{width:100%;border-collapse:collapse}.pb-dp-list td{padding:7px 6px;border-bottom:1px dotted #e3c9a8}
+.pb-dp-shop{border:1px solid #f3c38f;background:#fff8ef;padding:10px 14px;margin:8px 0}.pb-dp-shop h2{margin:0 0 4px;font:bold 18px SimHei,"Microsoft YaHei",sans-serif}.pb-dp-shop h2 b{color:#f60}.pb-dp-shop p{margin:3px 0}
+.pb-dp-tag{display:inline-block;border:1px solid #f3c38f;background:#fff;color:#c50;padding:0 6px;margin-right:6px;font-size:11px}
+.pb-dp-rv{display:flex;gap:10px;padding:9px 4px;border-bottom:1px dotted #e3c9a8}.pb-dp-rv em{font-style:normal;color:#999;font-size:11px;margin-left:6px}.pb-dp-rv p{margin:3px 0 0;font-size:13px;line-height:1.7}
+.pb-dp-more{padding:10px 4px}
+.pb-dp-foot{text-align:center;color:#999;font-size:11px;padding:14px 0;border-top:1px solid #f3c38f;margin-top:10px;line-height:1.9}
+
+/* ========== 金座花园业主论坛（绿） ========== */
+.pb-jz{font:12px/1.6 Tahoma,SimSun,"Noto Sans SC",sans-serif;background:#f4f8f1;min-height:100%;color:#222;padding:0 10px}
+.pb-jz a{color:#1d5c1d;cursor:pointer;text-decoration:none}.pb-jz a:hover{color:#c00;text-decoration:underline}
+.pb-jz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(#5aa04a,#2f7a2a);color:#fff;padding:10px 14px}
+.pb-jz-logo{font:bold 24px "Microsoft YaHei",SimHei,sans-serif;letter-spacing:2px}.pb-jz-logo small{display:block;font:11px SimSun;color:#d9f0c9;letter-spacing:1px;margin-top:4px}
+.pb-jz-ad{background:#ffec8b;color:#a30;border:1px solid #d9a400;padding:4px 10px;font-weight:bold}
+.pb-jz-menu{background:#dcebd3;border:1px solid #9dbf8d;border-top:0;padding:4px 8px;margin-bottom:6px}
+.pb-jz-ann{border:1px solid #9dbf8d;background:#fff;padding:3px 8px;color:#a30;margin-bottom:6px}
+.pb-jz-list{width:100%;border-collapse:collapse;border:1px solid #9dbf8d;background:#fff}.pb-jz-list th{background:#4a8f3d;color:#fff;text-align:left;padding:5px 6px}.pb-jz-list td{padding:6px;border-bottom:1px solid #e0ecd8;font-size:13px}
+.pb-jz-th{background:#4a8f3d;color:#fff;font-weight:bold;font-size:13px;padding:6px 8px}.pb-jz-th .pb-lock{color:#ffec8b}
+.pb-jz-note{border:1px solid #e0a0a0;background:#fff3f3;color:#a00;padding:6px 10px}
+.pb-jz-post{width:100%;border-collapse:collapse;border:1px solid #9dbf8d;border-top:0;background:#fff;table-layout:fixed}.pb-jz-post td{vertical-align:top;padding:8px}
+.pb-jz-u{width:110px;background:#eaf3e4;border-right:1px solid #cfe0c5;word-break:break-all}.pb-jz-u b{display:block;margin-top:4px}.pb-jz-u i{font-style:normal;color:#777;font-size:11px}
+.pb-jz-c{font-size:13px;line-height:1.85}.pb-jz-c p{margin:0 0 7px}.pb-jz-d{color:#999;font-size:11px;border-bottom:1px dashed #cfe0c5;margin-bottom:6px;padding-bottom:3px}
+.pb-jz-re{border:1px solid #9dbf8d;background:#fff;color:#888;padding:10px;margin:8px 0}
+.pb-jz-foot{text-align:center;color:#888;font-size:11px;padding:14px 0;line-height:1.9}
+
+/* ========== 贝因乐乳业（企业站） ========== */
+.pb-byl{font:12px/1.7 "Microsoft YaHei",SimSun,"Noto Sans SC",sans-serif;background:#eaf5ff;min-height:100%;color:#234}
+.pb-byl a{color:#1565b0;cursor:pointer;text-decoration:none}.pb-byl a:hover{text-decoration:underline}
+.pb-byl-top{background:#fff;border-bottom:3px solid #1976c5;padding:8px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.pb-byl-logo{display:flex;align-items:center;gap:8px}.pb-byl-logo b{font-size:26px;color:#1976c5;letter-spacing:3px}.pb-byl-logo small{color:#e8463a;font-size:11px}
+.pb-byl-nav a{display:inline-block;padding:4px 10px;font-weight:bold}
+.pb-byl-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 40px;background:linear-gradient(120deg,#8fd0ff,#e9f7ff 60%,#fff);flex-wrap:wrap}
+.pb-byl-hero h2{font-size:30px;color:#0d4f8f;margin:0 0 6px;text-shadow:2px 2px 0 #fff}.pb-byl-hero p{margin:0;color:#356}
+.pb-byl-can{width:96px;height:124px;border-radius:8px/14px;background:linear-gradient(90deg,#c9a227,#f6e27a 35%,#fff6c2 50%,#d9b63a 80%,#a8861c);border:1px solid #8a6d12;text-align:center;box-shadow:4px 6px 10px rgba(0,60,120,.25);padding-top:10px;box-sizing:border-box}
+.pb-byl-can i{display:block;font-style:normal;font-size:10px;color:#a00}.pb-byl-can b{display:block;background:#1976c5;color:#fff;font-size:17px;margin:6px 0;letter-spacing:2px}.pb-byl-can span{font-size:9px;color:#543;line-height:1.3;display:block}
+.pb-byl-cols{display:flex;gap:12px;padding:14px 18px;flex-wrap:wrap}.pb-byl-cols>div{flex:1;min-width:200px;background:#fff;border:1px solid #b9d9f3;padding:8px 12px}
+.pb-byl-cols h3{margin:0 0 4px;font-size:14px;color:#1976c5;border-bottom:1px solid #b9d9f3}.pb-byl-cols ul{margin:0;padding-left:16px}.pb-byl-cols em{font-style:normal;color:#999;font-size:11px}
+.pb-byl-art{background:#fff;border:1px solid #b9d9f3;margin:14px auto;max-width:640px;padding:16px 30px}.pb-byl-art h2{text-align:center;color:#c00;letter-spacing:6px;margin:6px 0}.pb-byl-art p{font-size:14px;line-height:2;margin:0 0 8px}
+.pb-byl-foot{text-align:center;color:#678;font-size:11px;padding:14px;line-height:1.9}
+
+/* ========== 纳米云盘 ========== */
+.pb-pan{font:12px/1.7 Tahoma,"Microsoft YaHei",SimSun,sans-serif;background:#f3f6fa;min-height:100%;color:#333}
+.pb-pan a{color:#06c;cursor:pointer}
+.pb-pan-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:linear-gradient(#3f8fe0,#1f6cc0);color:#fff;padding:8px 18px}.pb-pan-top a{color:#fff!important}.pb-pan-top a.pb-dis{color:#cfe2f7!important}
+.pb-pan-logo a{font:bold 22px "Microsoft YaHei",SimHei,sans-serif;text-decoration:none}.pb-pan-logo b{color:#ffe36a}.pb-pan-logo small{font-size:10px;background:#f60;padding:0 4px;margin-left:6px;border-radius:2px}
+.pb-pan-home{max-width:560px;margin:30px auto;background:#fff;border:1px solid #c5d5e8;padding:20px 26px;text-align:center}.pb-pan-home h2{color:#1f6cc0;margin:0 0 6px}
+.pb-pan-login{border:1px dashed #c5d5e8;padding:10px;margin:12px 0;line-height:2.2}
+.pb-pan-sh{background:#fff;border-bottom:1px solid #c5d5e8;padding:8px 18px}.pb-pan-sh b{color:#1f6cc0;font-size:14px}.pb-pan-sh span{color:#888;margin-left:8px}
+.pb-pan-code{max-width:420px;margin:30px auto;background:#fff;border:1px solid #c5d5e8;padding:16px 24px}.pb-pan-code input{border:1px solid #7f9db9;height:20px;font:14px "Courier New",monospace}.pb-pan-code button{cursor:pointer}
+.pb-pan-list{width:calc(100% - 36px);margin:12px 18px 6px;border-collapse:collapse;background:#fff;border:1px solid #c5d5e8}.pb-pan-list th{background:#e8eff8;text-align:left;padding:5px 8px;font-weight:normal;color:#666}.pb-pan-list td{padding:7px 8px;border-top:1px solid #e8eff8;font-size:13px}
+.pb-pan-list+p{margin:0 18px}
+.pb-fi{display:inline-block;width:12px;height:15px;border:1px solid #89a;margin-right:6px;vertical-align:-3px;background:#fff}.pb-fi.htm{border-top:4px solid #e8732a}.pb-fi.wav{border-top:4px solid #3aa655}.pb-fi.txt{border-top:4px solid #789}
+.pb-pan-view{padding:10px 18px}.pb-pan-fn{font-weight:bold;margin-bottom:8px}.pb-pan-fn span{font-weight:normal;margin-left:8px}
+.pb-pan-txt{background:#fff;border:1px solid #c5d5e8;padding:14px 18px;font:13px/1.9 SimSun,"Courier New",monospace;white-space:pre-wrap;max-width:620px;margin:0}
+.pb-pan-foot{text-align:center;color:#999;font-size:11px;padding:16px}
+/* 扫描件 */
+.pb-scan{background:#55585c;padding:18px 10px;overflow:auto}
+.pb-scan-in{width:560px;max-width:100%;box-sizing:border-box;margin:0 auto;padding:26px 30px 34px;color:#1c1c1c;font:13px/1.7 SimSun,FangSong,serif;transform:rotate(-.6deg);
+  background:linear-gradient(90deg,rgba(0,0,0,.10),transparent 3%,transparent 96%,rgba(0,0,0,.14)),repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px),#efece2;
+  box-shadow:0 0 0 1px #888,3px 5px 12px rgba(0,0,0,.5);filter:contrast(1.08) grayscale(.2)}
+.pb-scan-no{font:11px "Courier New",monospace;color:#444;text-align:right}
+.pb-scan-in h2{text-align:center;font:bold 20px SimHei,FangSong,serif;letter-spacing:6px;margin:6px 0 12px}
+.pb-scan-t{width:100%;border-collapse:collapse;margin-bottom:10px}.pb-scan-t th,.pb-scan-t td{border:1px solid #333;padding:4px 7px;text-align:left;vertical-align:top}.pb-scan-t th{font-weight:bold;white-space:nowrap;background:rgba(0,0,0,.04)}
+.pb-scan-t td{font-family:KaiTi,STKaiti,"Segoe Script",cursive;color:#14213d;font-size:14px}
+.pb-scan-sign{margin-top:6px}.pb-scan-sign i{font:16px KaiTi,STKaiti,cursive;color:#14213d;border-bottom:1px solid #333;padding:0 14px}
+.pb-scan-hand{margin-top:20px;font:20px/1.5 KaiTi,STKaiti,"Segoe Script",cursive;color:#9b1c1c;transform:rotate(-2.2deg);border:2px solid rgba(155,28,28,.55);display:inline-block;padding:4px 12px;opacity:.9}
