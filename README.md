@@ -1,6 +1,8 @@
 # 查无此帖
 
-一款原创中文网页解谜游戏，带恐怖和讽刺意味。纯静态页面，打开浏览器就能玩。
+「长夜三部曲」第一部。一款原创中文网页解谜游戏，带恐怖和讽刺意味，剧情、代码和画面全部由 AI 编写。纯静态页面，打开浏览器就能玩。
+
+**在线试玩：<https://goodbyefox.github.io/PostNotFound/>**
 
 > 2009 年 6 月 12 日，晚上十点。
 > 你在澜州一家“网络信息服务公司”上夜班，今晚办公室只有你一个人。
@@ -18,13 +20,25 @@
 
 建议用电脑上的 Chrome 或 Edge 玩，窗口尽量开大，打开声音。
 
+## 长夜三部曲
+
+三个晚上，三台电脑，每次都只有你一个人。
+
+三款游戏是同一种玩法：一张仿 Windows 的桌面，文件、网页、邮件、聊天记录随便翻，没有人告诉你该怎么做，你做的每个决定都会跟到结局。讲的都是屏幕另一头，那些把人当生意做的行当。
+
+| | 游戏 | 那个晚上 | 桌面 | 结局 | 一局 | 链接 |
+|---|---|---|---|---|---|---|
+| 一 | **《查无此帖》**（本作） | 2009 年 6 月 12 日，一家“网络信息服务公司”的夜班 | Windows XP | 6 个 | 2–3 小时 | [在线试玩](https://goodbyefox.github.io/PostNotFound/) · [仓库](https://github.com/GoodbyeFox/PostNotFound) |
+| 二 | [《对方正在输入…》](https://github.com/GoodbyeFox/GameTyping) | 2026 年 12 月 21 日冬至前夜，一家“数字亲人”公司的夜班 | Windows 11 | 8 个 | 2–3 小时 | [在线试玩](https://goodbyefox.github.io/GameTyping/) · [仓库](https://github.com/GoodbyeFox/GameTyping) |
+| 三 | [《家人们》](https://github.com/GoodbyeFox/DearFamily) | 2026 年 2 月 10 日小年夜，家里那台共用的电脑 | Windows 11 | 8 个 | 1–2 小时 | [在线试玩](https://goodbyefox.github.io/DearFamily/) · [仓库](https://github.com/GoodbyeFox/DearFamily) |
+
+三款都能单独玩，顺序随意。前两款发生在同一座城市，相隔十七年，玩过第一款的话，会在第二款里认出一些名字；第三款是一个独立的故事。
+
 ## 在线部署（GitHub Pages）
 
 1. 把本目录的全部文件放到仓库根目录并推送。
 2. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`。
 3. 等一两分钟，访问 `https://<用户名>.github.io/<仓库名>/`。
-
-在线试玩：https://goodbyefox.github.io/PostNotFound/
 
 ## 本地运行
 
